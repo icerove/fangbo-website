@@ -52,7 +52,18 @@ h3{font-size:28px;margin-bottom:19px}
 .catalog{display:grid;grid-template-columns:55% 34%;justify-content:space-between;align-items:start;margin:55px 3% 0}
 .phone{aspect-ratio:1/2;border-radius:40px;border:14px solid #9879f0;position:sticky;top:105px;width:100%;max-height:76vh;justify-self:center;max-width:38vh}
 .card{display:grid;width:100%;text-align:left;grid-template-columns:1fr auto;gap:7px 15px;padding:24px 0;border-bottom:1px solid #d9d0ee}
-.card:first-of-type{padding-top:0}
+.cards>.card:first-child,.linked-product:first-child .card{padding-top:0}
+.linked-product{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;border-bottom:1px solid #d9d0ee}
+.linked-product:has(.card[hidden]){display:none}
+.linked-product .card{grid-template-columns:1fr;border:0}
+.linked-product .art{display:none}
+.brand-link{color:var(--violet);font-size:15px;font-weight:500;white-space:nowrap;padding:7px 13px;border:1px solid #cabee7;border-radius:24px}
+.brand-link:hover,.brand-link:focus-visible{background:var(--violet);color:white}
+@media(max-width:1050px){
+ .linked-product{grid-template-columns:1fr;gap:0;padding-bottom:20px}
+ .linked-product .card{padding-bottom:12px}
+ .brand-link{justify-self:start}
+}
 .card[hidden],.art img,.art small{display:none}
 .art{grid-area:1/2;font-size:21px;color:var(--violet)}
 .card strong{font-size:clamp(23px,2vw,30px);letter-spacing:-.035em;font-weight:500;line-height:1.3}
